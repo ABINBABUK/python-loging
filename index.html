@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code To Career - Python Login</title>
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.3.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2026.3.1/core.js"></script>
+
+    <style>
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            background:linear-gradient(135deg,#e8f0ff,#f7f9ff);
+            font-family:Arial,sans-serif;
+            padding:20px;
+        }
+
+        .challenge-hero{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .challenge-label{
+            color:#e56b2f;
+            font-weight:bold;
+            letter-spacing:3px;
+            text-transform:uppercase;
+        }
+
+        .challenge-title{
+            font-size:48px;
+            margin:5px 0;
+        }
+
+        .challenge-title span{
+            color:#e56b2f;
+        }
+
+        .login-card{
+            width:100%;
+            max-width:420px;
+            background:white;
+            border-radius:18px;
+            box-shadow:0 15px 40px rgba(0,0,0,.15);
+            padding:30px;
+        }
+
+        .brand{
+            background:black;
+            padding:20px;
+            border-radius:15px 15px 0 0;
+            margin:-30px -30px 25px;
+            text-align:center;
+        }
+
+        .brand img{
+            width:260px;
+            max-width:100%;
+        }
+
+        h1{
+            color:#356ae6;
+            margin-bottom:5px;
+        }
+
+        .intro{
+            color:#666;
+            margin-bottom:20px;
+        }
+
+        .field{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#356ae6;
+        }
+
+        button{
+            width:100%;
+            padding:13px;
+            background:#356ae6;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#2448a7;
+        }
+
+        #message{
+            margin-top:18px;
+            text-align:center;
+            font-weight:bold;
+            min-height:25px;
+        }
+
+        .demo{
+            margin-top:20px;
+            background:#eef3ff;
+            padding:15px;
+            border-radius:8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="challenge-hero">
+    <div class="challenge-label">Brototype Challenge</div>
+    <h2 class="challenge-title">
+        Code to <span>Career</span>
+    </h2>
+</header>
+
+<div class="login-card">
+
+    <div class="brand">
+        <img src="https://website-main.blr1.cdn.digitaloceanspaces.com/assets/brototype_brother_logo.svg"
+             alt="Brototype">
+    </div>
+
+    <h1>Student Login</h1>
+
+    <p class="intro">
+        Enter your username and password to continue.
+    </p>
+
+    <div class="field">
+        <label>Username</label>
+        <input id="username" type="text" placeholder="Enter username">
+    </div>
+
+    <div class="field">
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password">
+    </div>
+
+    <button py-click="login">
+        Login
+    </button>
+
+    <p id="message"></p>
+
+    <div class="demo">
+        <strong>Demo Login</strong><br>
+        Username: <b>abinbabu</b><br>
+        Password: <b>abin123</b>
+    </div>
+
+</div>
+
+<script type="py">
+from pyscript import document
+
+def login(event):
+
+    username = document.querySelector("#username").value.strip()
+    password = document.querySelector("#password").value.strip()
+
+    message = document.querySelector("#message")
+
+    correct_username = "abinbabu"
+    correct_password = "abin123"
+
+    if username == "":
+        message.innerText = "Please enter your username."
+        message.style.color = "red"
+
+    elif password == "":
+        message.innerText = "Please enter your password."
+        message.style.color = "red"
+
+    elif username != correct_username:
+        message.innerText = "Username is incorrect!"
+        message.style.color = "red"
+
+    elif password != correct_password:
+        message.innerText = "Password is incorrect!"
+        message.style.color = "red"
+
+    else:
+        message.innerText = "Login Successful ✅"
+        message.style.color = "green"
+</script>
+
+</body>
+</html>
